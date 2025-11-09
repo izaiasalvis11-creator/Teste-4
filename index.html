@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Para Você — Meu Amor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #0f0b0b;
+      --bg2: #2b0b0b;
+      --accent: #e14545;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Poppins,system-ui,Arial;color:#fff;background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow-x:hidden;scroll-behavior:smooth}
+
+    /* Preloader */
+    #loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--bg1),var(--bg2));z-index:9999;transition:opacity .8s ease;}
+    #loader.fade{opacity:0;pointer-events:none}
+    #loader span{font-family:'Great Vibes',cursive;font-size:48px;color:var(--accent);animation:pulse 2s infinite alternate}
+    @keyframes pulse{from{opacity:.6;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
+
+    .wrap{min-height:100vh;display:grid;grid-template-rows:1fr auto;align-items:center;padding:3rem 1.25rem;opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
+    .wrap.show{opacity:1;transform:none}
+
+    .card{max-width:1100px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,0.6);backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.04);overflow:hidden;position:relative}
+
+    header{display:flex;gap:20px;align-items:center}
+    h1{font-family:'Great Vibes',cursive;font-size:48px;line-height:1;color:var(--accent);text-shadow:0 6px 30px rgba(225,69,69,0.12)}
+    p.lead{margin-top:6px;color:#f1d2d2;opacity:0.95}
+
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+    .photo{position:relative;border-radius:14px;overflow:hidden;min-height:320px;box-shadow:0 8px 30px rgba(10,10,10,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .photo img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease,filter .6s}
+    .photo:hover img{transform:scale(1.03);filter:brightness(.95)}
+
+    .overlay{position:absolute;left:18px;bottom:18px;color:white;text-shadow:0 6px 18px rgba(0,0,0,0.5)}
+    .overlay h3{margin:0;font-size:22px}
+    .overlay p{margin:6px 0 0;font-size:14px;opacity:0.95}
+
+    .words{margin-top:26px;padding:18px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);border-radius:12px}
+    .words p{margin:0 0 12px;line-height:1.6;font-size:18px}
+    .accent{color:var(--accent);font-weight:700}
+
+    .hearts{position:absolute;inset:0;pointer-events:none}
+    .hearts i{position:absolute;display:block;opacity:0;animation:rise 6s linear infinite;color:var(--accent)}
+    @keyframes rise{0%{opacity:0;transform:translateY(20px) scale(.6)}10%{opacity:1}50%{opacity:.9;transform:translateY(-140px) scale(1)}100%{opacity:0;transform:translateY(-320px) scale(.8)}}
+
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.03);font-size:14px;color:#f7e6e6}
+
+    @media(max-width:880px){.gallery{grid-template-columns:1fr;}h1{font-size:40px}}
+    @media(max-width:420px){h1{font-size:34px}.photo{min-height:220px}}
+
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s}
+    .reveal.visible{opacity:1;transform:none}
+
+    .cta{display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ff6b6b);color:white;text-decoration:none;font-weight:600;box-shadow:0 8px 24px rgba(225,69,69,0.14)}
+
+    .music{margin-top:20px;text-align:center}
+    iframe{border:none;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,0.5)}
+  </style>
+</head>
+<body>
+  <div id="loader"><span>Carregando amor...</span></div>
+
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div>
+          <h1>Para Você</h1>
+          <p class="lead">Meu amor, meu lar — cada dia um verso seu.</p>
+        </div>
+      </header>
+
+      <div class="music reveal">
+        <iframe width="100%" height="80" src="https://www.youtube.com/embed/sQQsR3rTj2k?autoplay=1&loop=1&playlist=sQQsR3rTj2k" allow="autoplay; encrypted-media"></iframe>
+      </div>
+
+      <main>
+        <section class="gallery reveal" id="gallery">
+          <div class="photo">
+            <img src="IMG_1077.jpg" alt="Foto 1">
+            <div class="overlay">
+              <h3>Quando você sorri</h3>
+              <p>o mundo parece mais bonito.</p>
+            </div>
+          </div>
+
+          <div class="photo">
+            <img src="IMG_1083.jpg" alt="Foto 2">
+            <div class="overlay">
+              <h3>Seu olhar</h3>
+              <p>é onde encontro meu descanso.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="words reveal" id="words">
+          <p>Você é a poesia que o tempo escreveu devagar. <span class="accent">Cada gesto seu</span> acende uma luz no meu mundo e me faz querer ser melhor.</p>
+          <p>Meu amor por você é calmo e intenso, simples e infinito — é tudo o que eu não sabia que faltava.</p>
+          <p>Quero que cada amanhecer tenha o seu sorriso e cada noite o som do seu nome.</p>
+          <a class="cta" href="#gallery">Ver nossas fotos</a>
+        </section>
+      </main>
+
+      <div class="hearts" aria-hidden="true">
+        <i>❤</i><i>❤</i><i>❤</i><i>❤</i><i>❤</i>
+      </div>
+
+      <footer>
+        <div>Feito com ♥ — <strong>Você</strong></div>
+        <div>Design suave • Responsivo</div>
+      </footer>
+    </div>
+  </div>
+
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.youtube.com/embed/sQQsR3rTj2k?autoplay=1" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const loader = document.getElementById('loader');
+    window.addEventListener('load', ()=>{
+      setTimeout(()=>{
+        loader.classList.add('fade');
+        document.querySelector('.wrap').classList.add('show');
+      },1200);
+    });
+
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    const card = document.querySelector('.card');
+    window.addEventListener('mousemove', (e)=>{
+      const x = (e.clientX - window.innerWidth/2) / 60;
+      const y = (e.clientY - window.innerHeight/2) / 80;
+      card.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+  </script>
+</body>
+</html>
